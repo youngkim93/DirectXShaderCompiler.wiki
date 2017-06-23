@@ -61,7 +61,7 @@ Where **VertexID** is in the range 0..2, and **attributeType** is an attribute d
 
 This routine can be used in the following way:
 
-    // enum only available in HLSL 2017
+    // enum available in HLSL 2017
     enum VertexID { 
         FIRST = 0,
         SECOND = 1,
