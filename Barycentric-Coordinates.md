@@ -70,7 +70,7 @@ This routine can be used in the following way:
 
     // Linear perspective-correct interpolation of the COLOR attribute
     float3 main( float3 vBaryWeights : SV_Barycentrics,
-		 nointerpolation float3 Color : COLOR )
+		 nointerpolation float3 Color : COLOR ) : SV_Target
     {
         float3 vColor;
         . . .
