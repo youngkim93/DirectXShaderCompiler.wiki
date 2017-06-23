@@ -31,11 +31,13 @@ For the most part, barycentric coordinates behave just like any other regular at
     sample noperspective float3 BaryAffineSample : SV_Barycentrics;
 
 The nointerpolation interpolation modifier is disallowed for barycentric attributes.
-As an exception to the current attribute specification rules, it is allowed for the pixel shader to declare at most two input attributes with the SV_Barycentrics system semantics, provided that one declaration uses perspective-correct interpolation type, and the other uses noperspective(affine, screen-space) interpolation type. This definition allows the pixel shader to get access to both perspective-correct and affine versions of barycentric coordinates.
-
+As an exception to the current attribute specification rules, it is allowed for the pixel shader to declare **at most two** input attributes with the SV_Barycentrics system semantics, provided that one declaration uses **perspective-correct** interpolation type, and the other uses **noperspective**(affine, screen-space) interpolation type. This definition allows the pixel shader to get access to both perspective-correct and affine versions of barycentric coordinates. For example, the following is a valid attribute syntax:
+    
+    float4 PSMain(float3 PerspectiveBaryWeights : SV_Barycentrics, noperspective float3 NoPerspectiveBaryWeights : SV_Barycentrics1) : SV_Target
 ### Barycentric Coordinate Ordering
 Barycentric coordinates ordering from the perspective of the pixel shader matches vertex ordering of the primitive being rasterized in the original API stream. For example, if a triangle ABC is specified using the following order of its vertices: A, B, C, then the pixel shader will see the barycentric weight associated with the vertex A in the x component of the SV_Barycentric vector, and barycentric weights associated with vertices B and C will be found in y and z components of the vector, correspondingly. Note that this definition also implies that the barycentric weight, associated with the provoking vertex of the current primitive can always be found in the x component of the SV_Barycentrics vector. 
 One important exception to the above rule is triangle strips: due to the way triangle strips are specified, the order of barycentric weights will have to be flipped for every other triangle. This is necessary to ensure that the pixel shader always sees consistent winding of vertices for all triangles in the strip. More specifically, given the following triangle strip:
+
  ![triangle_strip](https://github.com/youngkim93/DirectXShaderCompiler/blob/execution-barycentric/docs/BarycentricTriangleStrip.jpg)
 
 The first two triangles will specify their barycentric weights in the following order (corresponding to x,y,z components of the SV_Barycentric vector):
@@ -60,7 +62,7 @@ This routine is used in the following way:
     float3 main( float3 vBaryWeights : SV_Barycentrics,
 		 nointerpolation float3 Color : COLOR )
     {
-        float3 vColor;					         // value we are computing
+        float3 vColor;					   // value we are computing
         . . .
 
         float3 vColor0 = GetAttributeAtVertex( Color, 0 ); // color at provoking vertex
