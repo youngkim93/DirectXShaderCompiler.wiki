@@ -36,5 +36,47 @@ As an exception to the current attribute specification rules, it is allowed for 
 ### Barycentric Coordinate Ordering
 Barycentric coordinates ordering from the perspective of the pixel shader matches vertex ordering of the primitive being rasterized in the original API stream. For example, if a triangle ABC is specified using the following order of its vertices: A, B, C, then the pixel shader will see the barycentric weight associated with the vertex A in the x component of the SV_Barycentric vector, and barycentric weights associated with vertices B and C will be found in y and z components of the vector, correspondingly. Note that this definition also implies that the barycentric weight, associated with the provoking vertex of the current primitive can always be found in the x component of the SV_Barycentrics vector. 
 One important exception to the above rule is triangle strips: due to the way triangle strips are specified, the order of barycentric weights will have to be flipped for every other triangle. This is necessary to ensure that the pixel shader always sees consistent winding of vertices for all triangles in the strip. More specifically, given the following triangle strip:
- 
+ ![triangle_strip](https://github.com/youngkim93/DirectXShaderCompiler/blob/execution-barycentric/docs/BarycentricTriangleStrip.jpg)
 
+The first two triangles will specify their barycentric weights in the following order (corresponding to x,y,z components of the SV_Barycentric vector):
+
+Triangle 0: [x:0, y:1, z:2], 0 is the provoking vertex
+Triangle 1: [x:1, y:3, z:2], 1 is the provoking vertex
+Note how barycentric weights corresponding to vertices 2 and 3 of the second triangle have been flipped relative to their API specification order.
+
+## Per-Vertex Attributes
+For pixel shaders to perform attribute interpolation using the system-generated barycentric weights, the attributes values at the vertices must be provided.
+These can be accessed by declaring the attribute as nointerpolation, and using new intrinsics to read the values at the 3 vertices.
+Attributes declared as nointerpolation do not participate in the clipping and interpolation setup stages, but rather their per-vertex values are provided as is to the pixel shader. Implementations are required to preserve all bits in the binary representation of such attributes through the VS/DS/GS-to-PS interface – so that applications can treat them essentially as sets of 32-bit bitfields with application-specific interpretation.
+To use the above barycentric weights to interpolate attributes, the values of the attributes at the vertices are provided by the following routine:
+
+    <attributeType> GetAttributeAtVertex( nointerpolation <attributeType> attribute, uint VertexID );
+
+Where **VertexID** is in the range 0..2, and **attributeType** is an attribute declared with **nointerpolation**.
+
+This routine is used in the following way:
+
+    // Linear perspective-correct interpolation of the COLOR attribute
+    float3 main( float3 vBaryWeights : SV_Barycentrics,
+		 nointerpolation float3 Color : COLOR )
+    {
+        float3 vColor;					         // value we are computing
+        . . .
+
+        float3 vColor0 = GetAttributeAtVertex( Color, 0 ); // color at provoking vertex
+        float3 vColor1 = GetAttributeAtVertex( Color, 1 ); // color at 2nd vertex
+        float3 vColor2 = GetAttributeAtVertex( Color, 2 ); // color at last vertex
+
+        vColor = vBaryWeights.x*vColor0 + vBaryWeights.y*vColor1 + vBaryWeights.z*vColor2;
+
+        return vColor;
+    }
+
+The triangle indices specified follow the order of the original triangle vertices as specified in the API stream, (taking the behavior of strips into account). This also means that the order of barycentric weights and the order of per-vertex attributes always match, so that the pixel shader can always assume that the per-vertex attribute at VertexID= 0 corresponds to the barycentric weight placed in the x component of the SV_Barycentrics vector, etc. This also means that the value of a per vertex attribute at VertexID 0 always corresponds to its value at the “provoking vertex”.
+
+As a consequence, it should be possible for pixel shaders to read attributes directly from a vertex buffer and interpolate them in a manner consistent with the fixed-function interpolator.
+
+As always, it is illegal to combine nointerpolation mode with centroid or sample specifiers on the same parameter.
+
+## Interactions with Clipping
+Per-vertex attributes are never clipped, and always passed along unmodified, so that the pixel shader gets access to their values as they are output by the last shader in the geometry pipeline (DS, VS or GS). This is also true for vertices which happen to be outside the frustum, or even behind the W=0 plane in clip-space, regardless of what kind of clipping situation occurs for the current primitive.
