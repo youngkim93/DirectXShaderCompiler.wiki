@@ -72,12 +72,12 @@ This routine can be used in the following way:
     float3 main( float3 vBaryWeights : SV_Barycentrics,
 		 nointerpolation float3 Color : COLOR )
     {
-        float3 vColor;					   // value we are computing
+        float3 vColor;
         . . .
 
-        float3 vColor0 = GetAttributeAtVertex( Color, VertexID::FIRST ); // color at provoking vertex
+        float3 vColor0 = GetAttributeAtVertex( Color, VertexID::FIRST );  // color at provoking vertex
         float3 vColor1 = GetAttributeAtVertex( Color, VertexID::SECOND ); // color at 2nd vertex
-        float3 vColor2 = GetAttributeAtVertex( Color, VertexID::THIRD ); // color at last vertex
+        float3 vColor2 = GetAttributeAtVertex( Color, VertexID::THIRD );  // color at last vertex
 
         vColor = vBaryWeights.x*vColor0 + vBaryWeights.y*vColor1 + vBaryWeights.z*vColor2;
 
