@@ -59,7 +59,14 @@ To use the above barycentric weights to interpolate attributes, the values of th
 
 Where **VertexID** is in the range 0..2, and **attributeType** is an attribute declared with **nointerpolation**.
 
-This routine is used in the following way:
+This routine can be used in the following way:
+
+    // enum only available in HLSL 2017
+    enum VertexID { 
+        FIRST = 0,
+        SECOND = 1,
+        THIRD = 2
+    };
 
     // Linear perspective-correct interpolation of the COLOR attribute
     float3 main( float3 vBaryWeights : SV_Barycentrics,
@@ -68,9 +75,9 @@ This routine is used in the following way:
         float3 vColor;					   // value we are computing
         . . .
 
-        float3 vColor0 = GetAttributeAtVertex( Color, 0 ); // color at provoking vertex
-        float3 vColor1 = GetAttributeAtVertex( Color, 1 ); // color at 2nd vertex
-        float3 vColor2 = GetAttributeAtVertex( Color, 2 ); // color at last vertex
+        float3 vColor0 = GetAttributeAtVertex( Color, VertexID::FIRST ); // color at provoking vertex
+        float3 vColor1 = GetAttributeAtVertex( Color, VertexID::SECOND ); // color at 2nd vertex
+        float3 vColor2 = GetAttributeAtVertex( Color, VertexID::THIRD ); // color at last vertex
 
         vColor = vBaryWeights.x*vColor0 + vBaryWeights.y*vColor1 + vBaryWeights.z*vColor2;
 
