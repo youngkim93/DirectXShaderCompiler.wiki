@@ -47,6 +47,7 @@ One important exception to the above rule is triangle strips: due to the way tri
 The first two triangles will specify their barycentric weights in the following order (corresponding to x,y,z components of the SV_Barycentric vector):
 
 Triangle 0: [x:0, y:1, z:2], 0 is the provoking vertex
+
 Triangle 1: [x:1, y:3, z:2], 1 is the provoking vertex
 Note how barycentric weights corresponding to vertices 2 and 3 of the second triangle have been flipped relative to their API specification order.
 
