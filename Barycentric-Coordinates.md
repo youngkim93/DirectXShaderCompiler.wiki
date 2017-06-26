@@ -56,7 +56,8 @@ These can be accessed by declaring the attribute as nointerpolation, and using n
 Attributes declared as nointerpolation do not participate in the clipping and interpolation setup stages, but rather their per-vertex values are provided as is to the pixel shader. Implementations are required to preserve all bits in the binary representation of such attributes through the VS/DS/GS-to-PS interface – so that applications can treat them essentially as sets of 32-bit bitfields with application-specific interpretation.
 To use the above barycentric weights to interpolate attributes, the values of the attributes at the vertices are provided by the following routine:
 
-    <attributeType> GetAttributeAtVertex( nointerpolation <attributeType> attribute, uint VertexID );
+    <attributeType> GetAttributeAtVertex( nointerpolation <attributeType> attribute,
+                                          uint VertexID );
 
 Where **VertexID** is in the range 0..2, and **attributeType** is an attribute declared with **nointerpolation**.
 
