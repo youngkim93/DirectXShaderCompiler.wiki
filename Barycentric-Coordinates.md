@@ -57,7 +57,7 @@ Attributes declared as nointerpolation do not participate in the clipping and in
 To use the above barycentric weights to interpolate attributes, the values of the attributes at the vertices are provided by the following routine:
 
     <attributeType> GetAttributeAtVertex( nointerpolation <attributeType> attribute,
-                                          uint VertexID );
+                  uint VertexID );
 
 Where **VertexID** is in the range 0..2, and **attributeType** is an attribute declared with **nointerpolation**.
 
