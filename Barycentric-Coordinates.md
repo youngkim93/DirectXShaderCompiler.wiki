@@ -33,7 +33,8 @@ For the most part, barycentric coordinates behave just like any other regular at
 The nointerpolation interpolation modifier is disallowed for barycentric attributes.
 As an exception to the current attribute specification rules, it is allowed for the pixel shader to declare **at most two** input attributes with the SV_Barycentrics system semantics, provided that one declaration uses **perspective-correct** interpolation type, and the other uses **noperspective**(affine, screen-space) interpolation type. These two system semantics should have different indices with value either 0 or 1.  For example, the following is a valid attribute syntax:
     
-    float4 PSMain(float3 PerspectiveBaryWeights : SV_Barycentrics, noperspective float3 NoPerspectiveBaryWeights : SV_Barycentrics1) : SV_Target
+    float4 PSMain(float3 PerspectiveBaryWeights : SV_Barycentrics,
+       noperspective float3 NoPerspectiveBaryWeights : SV_Barycentrics1) : SV_Target
 
 This allows the pixel shader to get access to both perspective-correct and affine versions of barycentric coordinates.
 
