@@ -9,11 +9,11 @@ no-minfloat16 will map to shader caps.
 
 # DXIL scalar type in Shader Model 6.2
 
-| HLSL Type     | Default       | /true-float16 |
-| :-----------: | :-----------: | :-------------: |
-| min16float    | float16       | float16         |
-| half          | float32       | float16         |
-| float         | float32       | float32         |
+| HLSL          | DXIL          | DXIL with /true-float16 |
+| :-----------: | :-----------: | :---------------------: |
+| min16float    | float16       | float16                 |
+| half          | float32       | float16                 |
+| float         | float32       | float32                 |
 
 min16float is equivalent to half in /true-float16 mode.
 For default mode, float16 is still interpreted same as it was in prior shader models: 32-bit floating point with 16-bit arithmetic precisions.
