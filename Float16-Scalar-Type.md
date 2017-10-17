@@ -8,13 +8,15 @@ Starting with Shader Model 6.2, we are introducing true 16-bit floating point pr
 
 # DXIL scalar type in Shader Model 6.2
 
-| HLSL          | DXIL          | DXIL with /true-float16 |
-| :-----------: | :-----------: | :---------------------: |
-| min10float    | float16       | float16                 |
-| min16float    | float16       | float16                 |
-| half          | float32       | float16                 |
-| float         | float32       | float32                 |
-| int           | float32       | float32                 |
+| HLSL          | DXIL       | DXIL with /true-float16 |
+| :-----------: | :--------: | :---------------------: |
+| min10float    | half       | half                    |
+| min16float    | half       | half                    |
+| half          | float      | half                    |
+| float         | float      | float                   |
+| min12int      | i16        | i32                     |
+| min16int      | i16        | i32                     |
+| int           | i32        | i32                     |
 
 min16float is equivalent to half in /true-float16 mode.
 For default mode, float16 is still interpreted same as it was in prior shader models: 32-bit floating point with 16-bit arithmetic precisions.
@@ -33,7 +35,6 @@ Currently byte address buffer can only load uint type as a minimum. We want to c
 
     float f1 = buffer.Load<float>(idx);
     half4 h1 = buffer.Load<half4>(idx);
-    half4x4 m1 = buffer.Load<half4x4>(idx);
 
 This change not only applies to half types, but other types as well.
 
