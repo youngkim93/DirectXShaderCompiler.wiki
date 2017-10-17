@@ -1,6 +1,6 @@
 # Float16
 
-    Starting with Shader Model 6.2, we are introducing the true low precision types for float 16 with -no-min-float16. This is still not a full support for float16 as there are no atomic support for float16.
+Starting with Shader Model 6.2, we are introducing the true low precision types for float 16 with -no-min-float16. This is still not a full support for float16 as there are no atomic support for float16.
 But think of this more as a float16 type in a memory layout. This is an optional feature, and not a required feature for shader model 6.
 
 # Metadata Change
