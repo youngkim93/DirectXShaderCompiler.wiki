@@ -1,10 +1,10 @@
 # Float16
 
-Starting with Shader Model 6.2, we are introducing true 16-bit floating point precision type with option /true-float16. If this mode is enabled, min16float will be disabled and will automatically converted to half type. This is still not a full support for float16 as there are no atomic operations supported for float16. This is an optional feature, and not a required feature for shader model 6.2.
+Starting with Shader Model 6.2, we are introducing true 16-bit floating point precision type with option /no-min-precision. If this mode is enabled, /no-min-precision will be disabled and will automatically converted to half type. This is still not a full support for float16 as there are no atomic operations supported for float16.
 
 # Metadata Change
 
-no-minfloat16 will map to shader flags.
+/no-min-precision option will map to UseNativeLowPrecision in the shader flag.
 
 # DXIL scalar type in Shader Model 6.2
 
@@ -14,14 +14,14 @@ no-minfloat16 will map to shader flags.
 | min16float    | float16       | float16                 |
 | half          | float32       | float16                 |
 | float         | float32       | float32                 |
+| int           | float32       | float32                 |
 
 min16float is equivalent to half in /true-float16 mode.
 For default mode, float16 is still interpreted same as it was in prior shader models: 32-bit floating point with 16-bit arithmetic precisions.
 
-# C Buffer Alignment
+# Legacy Constant Buffer Alignment
 
-Constant buffer still contains legacy 4 DWORD (128 bit) alignment. For float16, we can fit up to 8 halfs for a single pitch.
-As before, all types will be naturally aligned and each scalar type only belongs to a single pitch.
+Legacy Constant buffer still contains legacy 4 DWORD (128 bit) row alignment for indexing. For float16, we can fit up to 8 halfs for a single row.
 
 # Structure Alignemnt
 
