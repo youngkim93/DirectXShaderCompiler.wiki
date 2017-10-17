@@ -10,6 +10,7 @@ no-minfloat16 will map to shader flags.
 
 | HLSL          | DXIL          | DXIL with /true-float16 |
 | :-----------: | :-----------: | :---------------------: |
+| min10float    | float16       | float16                 |
 | min16float    | float16       | float16                 |
 | half          | float32       | float16                 |
 | float         | float32       | float32                 |
