@@ -1,14 +1,14 @@
 # Float16
 
-Starting with Shader Model 6.2, we are introducing true 16-bit floating point precision type with option /no-min-precision. If this mode is enabled, min16float will be disabled and will automatically converted to half type. This is still not a full support for float16 as there are no atomic operations supported for float16.
+Starting with Shader Model 6.2, we are introducing true 16-bit floating point precision type with option /enable-half. If this mode is enabled, min16float will be disabled and will automatically converted to half type. This is still not a full support for float16 as there are no atomic operations supported for float16.
 
 # Metadata Change
 
-/no-min-precision option will map to UseNativeLowPrecision in the shader flag.
+/enable-half option will map to UseNativeLowPrecision in the shader flag.
 
 # DXIL scalar type in Shader Model 6.2
 
-| HLSL          | DXIL       | DXIL with /no-min-precision |
+| HLSL          | DXIL       | DXIL with /enable-half |
 | :-----------: | :--------: | :---------------------:     |
 | min10float    | half       | half                        |
 | min16float    | half       | half                        |
@@ -18,7 +18,7 @@ Starting with Shader Model 6.2, we are introducing true 16-bit floating point pr
 | min16int      | i16        | i32                         |
 | int           | i32        | i32                         |
 
-min16float is equivalent to half in /no-min-precision
+min16float is equivalent to half in /enable-half
 For default mode, float16 is still interpreted same as it was in prior shader models: 32-bit floating point with 16-bit arithmetic precisions.
 
 # Legacy Constant Buffer Alignment
