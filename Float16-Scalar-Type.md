@@ -1,6 +1,6 @@
 # Float16
 
-Starting with Shader Model 6.2, we are introducing true 16-bit floating point precision type with option /enable-half. If this mode is enabled, every min precision type is disabled and converted to its full scalar types.
+Starting with Shader Model 6.2, we are introducing true 16-bit floating point precision type with option /enable-half. If this mode is enabled, every min precision type is disabled and implicitly converted to its full scalar types.
 
 # Metadata Change
 
