@@ -18,8 +18,7 @@ Starting with Shader Model 6.2, we are introducing true 16-bit floating point pr
 | min16int      | i16        | i32                         |
 | int           | i32        | i32                         |
 
-min16float is equivalent to half in /enable-half
-For default mode, float16 is still interpreted same as it was in prior shader models: 32-bit floating point with 16-bit arithmetic precisions.
+
 
 # Legacy Constant Buffer Alignment
 
