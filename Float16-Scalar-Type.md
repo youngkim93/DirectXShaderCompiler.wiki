@@ -30,7 +30,7 @@ HLSL Structure will follow natural alignment for scalar types. This is equivalen
 
 # Byte Address Buffer
 
-Currently byte address buffer can only load uint type as a minimum. We want to change this so that we can load different types. The propasal is the following: Create a templated Load method that allows you to load types like so:
+Currently byte address buffer can only load 'uint' scalar type. Starting with shader model 6.2, we will support templated Load methods to allow loading types like the following for scalars and vectors:
 
     float f1 = buffer.Load<float>(idx);
     half4 h1 = buffer.Load<half4>(idx);
@@ -39,7 +39,7 @@ This change not only applies to half types, but other types as well.
 
 # Type Buffer
 
-No change.
+No changes in syntax. Half type will be interpreted as 16 bit scalars in memory.
     
 # Atomic Operations
 
@@ -47,4 +47,4 @@ No atomic operations for float16 are supported.
 
 # Intrinsics
 
-HLSL intrinsics for float16 are supported for all intrinsics that supported min16float.
+All intrinsics that supported min16float previously will support half types.
