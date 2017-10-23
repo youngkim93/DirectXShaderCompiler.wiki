@@ -26,7 +26,7 @@ Legacy Constant buffer still contains legacy 4 DWORD (128 bit) row alignment for
 
 # Structure Alignment
 
-HLSL Structure will follow natural alignment for scalar types. This is equivalent to the layout a C++ compiler would produce under #pragma pack (8).
+HLSL Structure will follow natural alignment for scalar types. This is equivalent to the layout that C++ compiler would produce under #pragma pack (8).
 
 # Byte Address Buffer
 
